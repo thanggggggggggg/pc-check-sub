@@ -1,0 +1,34 @@
+# Differences between the old tool and the new checks that the user approved. Only the user approves a line.
+#
+# One line is one case: the date, the areas that may differ with their new statuses, and the reason.
+# "GPU" = "NOT_EVALUATED (1 NOT_EVALUATED, 6 PASS)": the worst status, and the number of results with each status.
+# "verdict" is the new verdict, if it is another one.
+# "questions" are questions that only the new app asks, "not_asked" are questions that only the old tool asks.
+# "before_a_step" are statuses before the user corrects or accepts something, although the end can be the same.
+# "pc" is the name of the simulated PC, if the line has another name. "point 5" is the fifth readiness point.
+# M: a missing reading is not checked. N: a rule that the user changed. S: the session works in another way.
+
+M1 = { date = "2026-12-29", areas = { "GPU" = "NOT_EVALUATED (1 NOT_EVALUATED, 6 PASS)" }, verdict = "NOT COMPLETE", reason = "Hardware ID of the GPU is missing. The old tool says WRONG CARD" }
+M2 = { date = "2026-12-29", areas = { "GPU" = "NOT_EVALUATED (1 NOT_EVALUATED)", "PCIe" = "NOT_EVALUATED (1 NOT_EVALUATED, 1 PASS)" }, verdict = "NOT COMPLETE", reason = "Maker or class of a PCI device is missing, and no NVIDIA card is found. The old tool says that there is no card" }
+M3 = { date = "2026-12-29", areas = { "CPU" = "NOT_EVALUATED (1 NOT_EVALUATED, 1 PASS)" }, verdict = "NOT COMPLETE", reason = "Number of CPU cores or threads is missing. The old tool says that it is wrong" }
+M4 = { date = "2026-12-29", areas = { "Motherboard" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, verdict = "NOT COMPLETE", reason = "Maker of the motherboard is missing. The old tool says that it is wrong" }
+M5 = { date = "2026-12-29", areas = { "RAM" = "NOT_EVALUATED (1 NOT_EVALUATED, 4 PASS)", "RAM serial" = "PASS (2 PASS)" }, verdict = "NOT COMPLETE", reason = "Size of a RAM stick is missing. The old tool does not count the stick" }
+M6 = { date = "2026-12-29", areas = { "SSD" = "NOT_EVALUATED (1 NOT_EVALUATED)", "Other drives" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, verdict = "NOT COMPLETE", reason = "Model name of an SSD is missing, and no other drive is the ordered one. The old tool says that it is wrong" }
+M7 = { date = "2026-12-29", areas = { "PCIe" = "NOT_EVALUATED (1 NOT_EVALUATED, 1 PASS)" }, verdict = "NOT COMPLETE", reason = "PCIe generation is missing in every sample of the heat test. The old tool says Gen0" }
+M8 = { date = "2026-12-29", areas = { "BIOS" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, verdict = "NOT COMPLETE", reason = "BIOS version is missing. The old tool gives only a warning" }
+M9 = { date = "2026-12-29", areas = { "RAM setup" = "NOT_EVALUATED (1 NOT_EVALUATED, 1 PASS)" }, verdict = "NOT COMPLETE", reason = "Memory channel of a stick is missing. The old tool says nothing, so it looks OK" }
+M10 = { date = "2026-12-29", areas = { "Cooling" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, verdict = "NOT COMPLETE", reason = "CPU temperature is missing in some samples of the heat test. The old tool uses the other samples" }
+M11 = { date = "2026-12-29", areas = { "Stability" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, verdict = "NOT COMPLETE", reason = "The system log is empty. The old tool counts 0 errors" }
+M12 = { date = "2026-12-29", areas = { "Motherboard new" = "NOT_EVALUATED (1 NOT_EVALUATED, 3 PASS)" }, verdict = "NOT COMPLETE", reason = "An entry of the start list cannot be read. The old tool leaves it out" }
+M13 = { date = "2026-12-29", areas = { "RAM new" = "NOT_EVALUATED (1 NOT_EVALUATED, 1 PASS)" }, questions = ["ram.date_code"], reason = "The memory table is missing, and only one stick tells its date. The old tool is content with one date" }
+M14 = { date = "2026-12-29", areas = { "point 5" = "CHECK" }, reason = "Boot options are missing. The old tool says that Linux is installed" }
+M15 = { date = "2026-12-29", areas = { "Other drives" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, reason = "The list of other drives is missing. The old tool says that there is no other drive" }
+M16 = { date = "2026-12-29", areas = { "GPU" = "NOT_EVALUATED (1 NOT_EVALUATED, 7 PASS)" }, verdict = "NOT COMPLETE", reason = "Maker or class of another PCI device is missing. The old tool does not notice that it can be a second card" }
+
+N1 = { date = "2026-12-29", areas = { "Case serial" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, not_asked = ["case.sticker", "case.sticker_serial"], verdict = "NOT COMPLETE", reason = "The text on the box has no number, for example none. The old tool accepts none on the box and none on the sticker as a match" }
+N2 = { date = "2026-12-29", areas = { "RAM" = "FAIL (1 FAIL, 4 PASS)" }, not_asked = ["ram.part_number_label"], verdict = "NOT OK", reason = "One RAM stick reports a wrong part number, and the other one reports none. The old tool asks for the stickers, and yes hides the wrong number" }
+
+S1 = { pc = "OddValues.test_typing_mistake_in_the_list_can_be_corrected", date = "2026-12-29", areas = {}, before_a_step = { "PSU serial" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, not_asked = ["psu.sticker_serial", "ram.quotation_model"], reason = "The RAM model of the quotation is wrong. The user corrects the order file and starts the app again, and the old tool asks for the model. Rule N1 shows here too: PSU000l is no number, so the app does not ask about its sticker" }
+S2 = { pc = "Warranty.test_damaged_saved_answer_is_not_proof", date = "2026-12-29", areas = {}, questions = ["ssd.warranty"], reason = "A saved answer is damaged. Both tools say that it is not checked. The new app asks the question again by itself" }
+S13 = { pc = "UsedParts.test_known_number_without_a_date_is_not_asked_again", date = "2026-12-29", areas = { "UPS new" = "NOT_EVALUATED (1 NOT_EVALUATED, 2 PASS)", "UPS serial" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, questions = ["ups.box_serial"], verdict = "NOT COMPLETE", reason = "The user typed a UPS number that holds no date, and accepted the point. After a stop, the new app asks for the number again, and the same answer keeps the point accepted. The old tool never asks again" }
+S15 = { pc = "Warranty.test_gap16_warning_ends_when_a_wrong_number_is_corrected", date = "2026-12-30", areas = { "Motherboard warranty" = "NOT_EVALUATED (1 NOT_EVALUATED)" }, questions = ["motherboard.warranty"], verdict = "NOT COMPLETE", reason = "The user corrects the serial number after its warranty was looked up. The new app asks for the warranty again, because the lookup was for another number. The old tool keeps the answer" }

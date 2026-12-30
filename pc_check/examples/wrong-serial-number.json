@@ -1,0 +1,565 @@
+{
+ "form": 1,
+ "name": "wrong-serial-number",
+ "today": "2026-12-28",
+ "quotation_models": {
+  "psu": "Cooler Master V Platinum 1600 V2",
+  "ram": "TR564G56S446"
+ },
+ "runs": [
+  {
+   "snapshot": {
+    "form": 1,
+    "taken": "2026-12-28T12:00",
+    "readings": {
+     "graphics_cards": {
+      "value": [
+       {
+        "address": "0000:01:00.0",
+        "vendor": "0x10de",
+        "device": "0x2bb1",
+        "class": "0x030000",
+        "subsystem_vendor": "0x10de",
+        "current_link_width": "16",
+        "max_link_speed": "32.0 GT/s PCIe",
+        "slot_max_link_speed": "32.0 GT/s PCIe"
+       }
+      ]
+     },
+     "gpu_values": {
+      "value": {
+       "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+       "memory.total": "97887",
+       "power.default_limit": "600.00",
+       "ecc.mode.current": "Enabled",
+       "serial": "1790000000028",
+       "ecc.errors.uncorrected.aggregate.total": "0",
+       "ecc.errors.corrected.aggregate.total": "0",
+       "driver_version": "580.1",
+       "vbios_version": "98.02"
+      }
+     },
+     "gpu_board_number": {
+      "value": "900-5G144-2200-000"
+     },
+     "gpu_repaired_rows": {
+      "value": "0, 0, No"
+     },
+     "gpu_cores": {
+      "value": 24064
+     },
+     "cpu": {
+      "value": {
+       "model name": "AMD Ryzen Threadripper PRO 9965WX 24-Cores",
+       "cpu cores": "24",
+       "siblings": "48"
+      }
+     },
+     "board": {
+      "value": {
+       "board_vendor": "Gigabyte Technology Co., Ltd.",
+       "board_name": "TRX50 AI TOP",
+       "board_serial": "SN262000000001",
+       "bios_version": "F10",
+       "bios_date": "05/20/2025"
+      }
+     },
+     "memory_table": {
+      "value": "Handle 0x0010, DMI type 16, 23 bytes\nPhysical Memory Array\n\tError Correction Type: Multi-bit ECC\n\nHandle 0x000, DMI type 17, 92 bytes\nMemory Device\n\tSize: 64 GB\n\tLocator: DIMM 0\n\tBank Locator: P0 CHANNEL 0\n\tType: DDR5\n\tType Detail: Synchronous Registered (Buffered)\n\tSpeed: 5600 MT/s\n\tManufacturer: V-Color\n\tSerial Number: 0FB01D01\n\tPart Number: TR564G56S446\n\tConfigured Memory Speed: 5600 MT/s\n\nHandle 0x001, DMI type 17, 92 bytes\nMemory Device\n\tSize: 64 GB\n\tLocator: DIMM 1\n\tBank Locator: P0 CHANNEL 1\n\tType: DDR5\n\tType Detail: Synchronous Registered (Buffered)\n\tSpeed: 5600 MT/s\n\tManufacturer: V-Color\n\tSerial Number: 0FB01D02\n\tPart Number: TR564G56S446\n\tConfigured Memory Speed: 5600 MT/s"
+     },
+     "ram_memory": {
+      "value": [
+       "AAASAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+       "AAASAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+      ]
+     },
+     "nvme_drives": {
+      "value": [
+       {
+        "name": "nvme0",
+        "model": "Samsung SSD 9100 PRO 2TB",
+        "serial": "S7YANJ0X100001K",
+        "current_link_speed": "32.0 GT/s PCIe",
+        "current_link_width": "4",
+        "size": "3906250000"
+       }
+      ]
+     },
+     "ssd_health": {
+      "value": {
+       "nvme0": {
+        "log": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACWmAAAAAAAAAAAAAAAAAAAeH0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+       }
+      }
+     },
+     "ssd_test_log": {
+      "value": {
+       "nvme0": "Dw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8P"
+      }
+     },
+     "other_drives": {
+      "value": []
+     },
+     "start_list": {
+      "value": [
+       {
+        "number": "0000",
+        "data": "BwAAAAEAAABIAFUAYgB1AG4AdAB1AAAABAEqAAEAAAAACAAAAAAAAAAAEAAAAAAATTwrGm9egUCSo7TF1uf4CQICBAQaAFwARQBGAEkAXAB4AC4AZQBmAGkAAAB//wQA"
+       },
+       {
+        "number": "0001",
+        "data": "BwAAAAEAAAAeAFUARQBGAEkAOgAgAE4AZQB0AHcAbwByAGsAAAAEBBoAXABFAEYASQBcAHgALgBlAGYAaQAAAH//BAA="
+       }
+      ]
+     },
+     "partitions": {
+      "value": [
+       "1a2b3c4d-5e6f-4081-92a3-b4c5d6e7f809"
+      ]
+     },
+     "tpm_clock": {
+      "value": "gAEAAAAjAAAAAAAAAAAAABOIAAAAAAJcP4AAAAAOAAAAAAE="
+     },
+     "system_log": {
+      "value": "usb 1-1: new device"
+     },
+     "boot_options": {
+      "value": "BOOT_IMAGE=/boot/vmlinuz root=UUID=1 ro quiet"
+     },
+     "cpu_temperature": {
+      "value": "71000"
+     },
+     "programs": {
+      "value": [
+       "nvidia-smi",
+       "dmidecode",
+       "dmesg",
+       "smartctl",
+       "efibootmgr",
+       "tpm2_readclock",
+       "furmark"
+      ]
+     },
+     "full_rights": {
+      "value": true
+     }
+    }
+   },
+   "list": {
+    "gpu.box_serial": "1790000000099",
+    "ssd.box_serial": "S7YANJ0X100001",
+    "ups.box_serial": "9S2620T00001",
+    "motherboard.box_serial": "SN262000000001",
+    "ram.box_serial_1": "263200001",
+    "ram.box_serial_2": "263200002",
+    "psu.box_serial": "MPZG002AFAP0000000000001",
+    "cooler.box_serial": "CL-W445-PL14BL-A000000001",
+    "case.box_serial": "CA1X600F1WN000000001",
+    "cpu.box_serial": "9EX0000000001",
+    "cpu.date_code": "2618",
+    "gpu.warranty": "2029-12-28",
+    "ssd.warranty": "2031-12-28",
+    "ups.warranty": "2028-12-28",
+    "cpu.warranty": "VALID",
+    "motherboard.warranty": "2029-12-28",
+    "ram.warranty": "2029-12-28",
+    "psu.warranty": "2036-12-28",
+    "cooler.warranty": "2028-12-28",
+    "case.warranty": "2029-12-28"
+   },
+   "answers": {
+    "gpu.invoice_serial": "yes",
+    "psu.sticker": "yes",
+    "cooler.sticker": "yes",
+    "case.sticker": "yes",
+    "cpu.sticker": "yes",
+    "gpu.sealed_box": "new",
+    "gpu.contacts": "new",
+    "cpu.sealed_box": "new",
+    "motherboard.marks": "new",
+    "ram.contacts": "new",
+    "psu.marks": "new",
+    "cooler.marks": "new",
+    "case.marks": "new",
+    "pc.new_promise": "yes",
+    "psu.label": "yes",
+    "gpu.power_cable": "yes",
+    "motherboard.power_sockets": "yes",
+    "gpu.slot": "yes",
+    "cooler.model": "yes",
+    "case.model": "yes",
+    "ups.arrived": "yes",
+    "ups.label": "yes",
+    "ups.sticker": "yes",
+    "ups.event_log": "new",
+    "ups.marks": "new",
+    "ups.plugged_in": "yes",
+    "ups.battery_test": "yes",
+    "gpu.box_serial_again": "cannot check"
+   },
+   "heat_test": {
+    "planned_minutes": 10,
+    "samples": [
+     {
+      "cpu_temperature": "52000",
+      "temperature.gpu": "61",
+      "power.draw": "585.20",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "58000",
+      "temperature.gpu": "66",
+      "power.draw": "589.70",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "62000",
+      "temperature.gpu": "70",
+      "power.draw": "591.40",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "65000",
+      "temperature.gpu": "73",
+      "power.draw": "588.10",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "67000",
+      "temperature.gpu": "75",
+      "power.draw": "590.30",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "69000",
+      "temperature.gpu": "76",
+      "power.draw": "587.60",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "70000",
+      "temperature.gpu": "77",
+      "power.draw": "589.90",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "71000",
+      "temperature.gpu": "78",
+      "power.draw": "588.40",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "71000",
+      "temperature.gpu": "78",
+      "power.draw": "590.80",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     },
+     {
+      "cpu_temperature": "71000",
+      "temperature.gpu": "78",
+      "power.draw": "588.10",
+      "pcie.link.gen.gpucurrent": "5",
+      "hw_thermal_slowdown": "Not Active",
+      "hw_power_brake_slowdown": "Not Active",
+      "sw_thermal_slowdown": "Not Active"
+     }
+    ],
+    "system_log": "usb 1-1: new device"
+   },
+   "data_folder_ok": true,
+   "expected": {
+    "verdict": "NOT OK",
+    "heat_test": "runs",
+    "results": [
+     [
+      "SSD serial",
+      "PASS"
+     ],
+     [
+      "UPS serial",
+      "PASS"
+     ],
+     [
+      "Motherboard serial",
+      "PASS"
+     ],
+     [
+      "RAM serial",
+      "PASS"
+     ],
+     [
+      "RAM serial",
+      "PASS"
+     ],
+     [
+      "PSU serial",
+      "PASS"
+     ],
+     [
+      "Cooler serial",
+      "PASS"
+     ],
+     [
+      "Case serial",
+      "PASS"
+     ],
+     [
+      "CPU serial",
+      "PASS"
+     ],
+     [
+      "GPU warranty",
+      "PASS"
+     ],
+     [
+      "SSD warranty",
+      "PASS"
+     ],
+     [
+      "CPU warranty",
+      "PASS"
+     ],
+     [
+      "Motherboard warranty",
+      "PASS"
+     ],
+     [
+      "RAM warranty",
+      "PASS"
+     ],
+     [
+      "PSU warranty",
+      "PASS"
+     ],
+     [
+      "Cooler warranty",
+      "PASS"
+     ],
+     [
+      "Case warranty",
+      "PASS"
+     ],
+     [
+      "UPS warranty",
+      "PASS"
+     ],
+     [
+      "GPU new",
+      "PASS"
+     ],
+     [
+      "GPU new",
+      "PASS"
+     ],
+     [
+      "GPU new",
+      "PASS"
+     ],
+     [
+      "GPU new",
+      "PASS"
+     ],
+     [
+      "SSD new",
+      "PASS"
+     ],
+     [
+      "SSD new",
+      "PASS"
+     ],
+     [
+      "SSD new",
+      "PASS"
+     ],
+     [
+      "SSD new",
+      "PASS"
+     ],
+     [
+      "CPU new",
+      "PASS"
+     ],
+     [
+      "CPU new",
+      "PASS"
+     ],
+     [
+      "Motherboard new",
+      "PASS"
+     ],
+     [
+      "Motherboard new",
+      "PASS"
+     ],
+     [
+      "Motherboard new",
+      "PASS"
+     ],
+     [
+      "Motherboard new",
+      "PASS"
+     ],
+     [
+      "RAM new",
+      "PASS"
+     ],
+     [
+      "RAM new",
+      "PASS"
+     ],
+     [
+      "PSU new",
+      "PASS"
+     ],
+     [
+      "Cooler new",
+      "PASS"
+     ],
+     [
+      "Case new",
+      "PASS"
+     ],
+     [
+      "UPS new",
+      "PASS"
+     ],
+     [
+      "UPS new",
+      "PASS"
+     ],
+     [
+      "UPS new",
+      "PASS"
+     ],
+     [
+      "GPU",
+      "PASS"
+     ],
+     [
+      "GPU serial",
+      "FAIL"
+     ],
+     [
+      "SSD",
+      "PASS"
+     ],
+     [
+      "CPU",
+      "PASS"
+     ],
+     [
+      "Motherboard",
+      "PASS"
+     ],
+     [
+      "RAM",
+      "PASS"
+     ],
+     [
+      "PSU",
+      "PASS"
+     ],
+     [
+      "Cooler",
+      "PASS"
+     ],
+     [
+      "Case",
+      "PASS"
+     ],
+     [
+      "UPS",
+      "PASS"
+     ],
+     [
+      "BIOS",
+      "PASS"
+     ],
+     [
+      "PCIe",
+      "PASS"
+     ],
+     [
+      "GPU slot",
+      "PASS"
+     ],
+     [
+      "GPU cable",
+      "PASS"
+     ],
+     [
+      "GPU settings",
+      "PASS"
+     ],
+     [
+      "GPU load",
+      "PASS"
+     ],
+     [
+      "Invoice",
+      "PASS"
+     ],
+     [
+      "Promise",
+      "PASS"
+     ],
+     [
+      "Cooling",
+      "PASS"
+     ],
+     [
+      "Stability",
+      "PASS"
+     ],
+     [
+      "RAM setup",
+      "PASS"
+     ],
+     [
+      "SSD link",
+      "PASS"
+     ],
+     [
+      "Other drives",
+      "PASS"
+     ],
+     [
+      "Board power",
+      "PASS"
+     ],
+     [
+      "UPS power",
+      "PASS"
+     ]
+    ]
+   }
+  }
+ ]
+}

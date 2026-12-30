@@ -1,0 +1,253 @@
+# The order: every ordered part, every limit, every warranty link and every label hint.
+#
+# One entry is one line: name = value. A line that starts with # is a note.
+#   A text needs quotation marks: "16-pin". A number has none: 480.
+#   Every entry must be there. Only some may be empty: "" or []. The command below says it if one must not be.
+#   min and max are still OK. More than warn_over or fail_over gives a warning or NOT OK.
+#   An X in a label stands for a letter or digit. Never write a real serial number here.
+#
+# After a change, run this in the project folder. It shows the content, or the line with the mistake:
+#   python3.12 -m pc_check.order
+
+
+# The graphics card. The command "lspci -nn" shows its hardware ID after 10de:
+[gpu]
+name = "NVIDIA RTX PRO 6000 Blackwell Workstation, 96GB"
+hardware_id = "2bb1"
+driver_name = "RTX PRO 6000 Blackwell"
+wrong_driver_words = ["Max-Q", "Server"]
+board_number_start = "900-5G144"            # P/N on the box
+wrong_board_number_starts = ["900-5G153"]   # Max-Q
+min_memory_mib = 90000                      # a 96GB card shows a little less than 98304
+max_memory_mib = 98304
+cores = 24064
+power_watts = 600
+power_plug = "16-pin"
+ecc_memory = true
+driver_hint = "This card needs the 'open' NVIDIA driver."
+min_power_limit_watts = 590
+link_width_lanes = 16
+min_link_speed_gts = 32                     # PCIe Gen5
+min_load_pcie_gen = 5
+full_load_watts = 480                       # of 600
+min_full_load_percent = 80                  # of the heat test
+warn_over_corrected_errors = 100
+wrong_model_hint = "300W means Max-Q."
+warranty_min_years = 3
+warranty_max_years = 3
+warranty_by_serial = true
+warranty_page = "NVIDIA warranty check"
+warranty_link = "https://enterprise-support.nvidia.com/s/rma-serial-check"
+warranty_note = "The page may not find the number. That does not prove a problem: choose Not found, and ask the seller to write down which company handles the warranty."
+label_brand = "NVIDIA RTX PRO 6000"
+label_lines = ["P/N 900-5G144-2200-000", "S/N 179XXXXXXXXXX", "EAN XXXXXXXXXXXXX"]
+label_looks_like = "13 digits, no letters."
+label_where = "On the box label. Also on a sticker on the back of the card."
+label_how_sure = "Seen on labels of two RTX PRO 6000 owners. NVIDIA does not publish the format."
+label_tip = "The P/N is also useful: 900-5G144 is the Workstation card. 900-5G153 is Max-Q, the wrong card."
+
+
+# The SSD. Its hours are in [new_or_used]. A size equal to one of the two limits is already NOT OK.
+[ssd]
+name = "Samsung 9100 PRO 2TB"
+model_name = "9100 PRO"
+wrong_model_words = []                      # for example "Plus", if the order is a 990 EVO
+min_size_tb = 1.9
+max_size_tb = 2.1
+min_link_speed_gts = 32                     # PCIe Gen5
+link_width_lanes = 4
+warn_over_data_tb = 1                       # written, or read
+fail_over_data_tb = 10
+warn_over_worn_percent = 0
+fail_over_worn_percent = 1
+warn_over_starts = 50                       # only if it also has more starts than hours
+warn_over_power_cuts = 20
+warranty_min_years = 5
+warranty_max_years = 5
+warranty_by_serial = true
+warranty_page = "Samsung warranty checker"
+warranty_link = "https://www.samsung.com/us/support/warranty/"
+warranty_note = "Choose Memory and Storage. The page may ask for a login or the model number. Use the Samsung site of your country if you can."
+label_brand = "Samsung 9100 PRO 2TB"
+label_lines = ["Model MZ-VAP2T0BW", "S/N SXXXXXXXXXXXXX", "EAN XXXXXXXXXXXXX"]
+label_looks_like = "15 letters and digits, usually starting with S. The box may show only 14."
+label_where = "On the box label. Do not peel the sticker off the SSD: it helps with cooling."
+label_how_sure = "From user reports, not from Samsung. The app accepts a box number with the last character missing."
+label_tip = ""
+
+
+# The CPU. A temperature equal to one of the two limits already counts.
+[cpu]
+name = "AMD Ryzen Threadripper PRO 9965WX, 24 cores"
+model_name = "Threadripper PRO 9965WX"
+wrong_model_words = []                      # for example "9950X3D", if the order is a 9950X
+cores = 24
+threads = 48
+warn_temp_c = 90
+max_temp_c = 95                             # AMD maximum temperature for the 9965WX
+date_code_hint = "4 digits before the letters on the metal top: year and week, for example 2541. The cooler hides it, so use a photo. No photo? Choose Cannot check."
+warranty_min_years = 3
+warranty_max_years = 3
+warranty_by_serial = true
+warranty_page = "AMD serial number lookup"
+warranty_link = "https://www.amd.com/en/resources/support-articles/faqs/SNV-LUT.html"
+warranty_note = "Type the serial from the box. Boxed (100-100000724WOF): AMD gives the warranty. If it shows no end date, choose Valid, no date shown. Tray or OEM (100-000000724): the seller gives the warranty, not AMD. Choose Not found."
+label_brand = "AMD Ryzen Threadripper PRO"
+label_lines = ["P/N 100-100000724WOF", "S/N XXXXXXXXXXXXX"]
+label_looks_like = "13 letters and digits, for example 9XXXXXXXXXXXX."
+label_where = "On the box label, and on the metal top of the CPU."
+label_how_sure = ""
+label_tip = "The cooler hides the number on the CPU. Take or ask for a photo before the cooler goes on."
+
+
+# The motherboard. Its powered-on time is in [new_or_used].
+[motherboard]
+name = "GIGABYTE TRX50 AI TOP"
+model_start = "TRX50 AI TOP"
+wrong_model_words = []                      # for example "AX", if the order is a board without wifi
+min_bios = "F10"                            # first BIOS that names Threadripper PRO 9000-WX. F10a is older
+gpu_slot = "PCIEX16_1"
+power_sockets = ["ATX_12V1", "ATX_12V2", "PCIE_12V3", "PCIE_12V4"]
+warranty_min_years = 3
+warranty_max_years = 3
+warranty_by_serial = true
+warranty_page = "GIGABYTE online warranty check"
+warranty_link = "https://www.gigabyte.com/us/Support/Consumer/Warranty/Check"
+warranty_note = "Type the serial number. The time can be different in your country."
+label_brand = "GIGABYTE TRX50 AI TOP"
+label_lines = ["Model TRX50 AI TOP", "S/N SN2620XXXXXXXX", "EAN XXXXXXXXXXXXX"]
+label_looks_like = "Starts with SN, then 10 to 12 digits. The first 4 are the year and week."
+label_where = "On the box label. Also on a small white barcode label on the board."
+label_how_sure = "SN is shown by GIGABYTE. The length is from older boards."
+label_tip = "If you see (01)0471...(21)SN2620..., copy only the part that starts with SN."
+
+
+# The RAM: always 2 sticks. The two "second" entries are for the label of the second stick.
+[ram]
+name = "2 x 64GB V-Color DDR5-5600 ECC RDIMM"
+quotation_model = "TR564G56S446"            # P/N on the quotation. If it is empty, the app asks for it
+quotation_model_hint = "Usually starts with TR. The app compares it with the number stored in the sticks."
+stick_sizes_gb = [64, 64]
+memory_type = "DDR5"
+memory_kind = "Registered"
+error_correction = "ECC"
+module_word = "RDIMM"
+min_rated_speed_mts = 5600
+min_running_speed_mts = 5600
+warn_over_date_gap_days = 90
+warranty_min_years = 2
+warranty_max_years = 3
+warranty_by_serial = false
+warranty_page = "V-Color warranty rules"
+warranty_link = "https://v-color.com/pages/v-color-product-warranty"
+warranty_note = "One answer for both sticks. No page shows your own date: read it on the invoice, or ask the seller. Standard sticks have 3 years, overclocking (OC) sticks have 2."
+label_brand = "V-Color DDR5-5600 RDIMM"
+label_lines = ["P/N TR564G56S446", "S/N 2632XXXXX"]
+label_looks_like = "9 digits on the handover list. V-Color does not publish the format."
+label_where = "V-Color says: on a sticker on the back of the package."
+label_how_sure = "Seen on one handover list. The stick may store the same number in another form: the app knows both."
+label_tip = "Only one S/N for both sticks? Write it here and leave RAM 2 empty. The app then asks you to accept the second stick unchecked."
+second_label_looks_like = "Same style as the first stick, but a different number."
+second_label_where = "On the package of the second stick."
+
+
+# The power supply. You check it by eye, so the values are words in the questions.
+[psu]
+name = "1600W Platinum"
+quotation_model = "Cooler Master V Platinum 1600 V2"    # if it is empty, the app asks for it
+quotation_model_hint = "On your handover list: Cooler Master V Platinum 1600 V2."
+power_watts = 1600
+efficiency = "Platinum"
+warranty_min_years = 3
+warranty_max_years = 12
+warranty_by_serial = false
+warranty_page = "Cooler Master warranty periods"
+warranty_link = "https://www.coolermaster.com/en-eu/warranty/"
+warranty_note = "No page shows your own date: read it on the invoice or handover list. Cooler Master gives V Platinum V2 12 years. The contract gives 36 months at the seller."
+label_brand = "Cooler Master V Platinum 1600 V2"
+label_lines = ["P/N MPZ-G002-AFAP", "S/N MPZG002AFAPXXXXXXXXXXXXX"]
+label_looks_like = "Starts with the part number, then more letters and digits."
+label_where = "On the box, and on a sticker on the metal side of the PSU."
+label_how_sure = ""
+label_tip = "Copy it before the PSU goes into the case. The sticker can be hidden after that."
+
+
+# The CPU cooler. You check it by eye.
+[cooler]
+name = "Thermaltake AW420"
+fans = 3                                    # on the radiator
+warranty_min_years = 1
+warranty_max_years = 3
+warranty_by_serial = false
+warranty_page = "Thermaltake warranty rules"
+warranty_link = "https://my.thermaltake.com/csWarranty.aspx"
+warranty_note = "No page shows your own date: read it on the invoice, or ask the seller. The time depends on your country."
+label_brand = "Thermaltake AW420"
+label_lines = ["P/N CL-W445-PL14BL-A", "S/N CL-W445-PL14BL-AXXXXXXXXX"]
+label_looks_like = "Starts with the part number, then more letters and digits."
+label_where = "On the box label."
+label_how_sure = ""
+label_tip = ""
+
+
+# The case. You check it by eye.
+[case]
+name = "Thermaltake CTE C750"
+warranty_min_years = 3
+warranty_max_years = 3
+warranty_by_serial = false
+warranty_page = "Thermaltake warranty rules"
+warranty_link = "https://my.thermaltake.com/csWarranty.aspx"
+warranty_note = "No page shows your own date: read it on the invoice, or ask the seller."
+label_brand = "Thermaltake CTE C750"
+label_lines = ["P/N CA-1X6-00F1WN-00", "S/N CA1X600F1WN00XXXXXXXX"]
+label_looks_like = "Starts with the part number, then more letters and digits."
+label_where = "On the box label."
+label_how_sure = ""
+label_tip = ""
+
+
+# The UPS. You check it by eye. If it has no event log, write full_log_events = 0.
+[ups]
+name = "APC SRV3KI-E, 3000VA / 2700W"
+model_name = "SRV3KI-E"
+power_va = 3000
+power_watts = 2700
+voltage_volts = 230
+wrong_model_hint = "SRV3KI without -E is a weaker model (2400W)."
+full_log_events = 10
+event_log_steps = "On the UPS: press ENTER, go DOWN to the event log, press ENTER, and count until End."
+battery_test_seconds = 10
+shop_code_start = "UPAP"                    # the shop's own code, not a serial number
+warranty_min_years = 2
+warranty_max_years = 2
+warranty_by_serial = true
+warranty_page = "APC warranty check"
+warranty_link = "https://www.se.com/us/en/work/support/product-support/ups-factory-warranty-information/"
+warranty_note = "Not found? Leave out the S before the number. A new UPS can need 10 days to show up. APC calls the date its best estimate."
+label_brand = "APC Easy UPS On-Line"
+label_lines = ["Model SRV3KI-E", "S/N 9S2620XXXXXX", "EAN XXXXXXXXXXXXX"]
+label_looks_like = "2 characters, then 4 digits for the year and week it was made. 2620 means week 20 of 2026. Some lists put one more S in front: S9S2620XXXXXX."
+label_where = "On the box, and on the top or back of the UPS."
+label_how_sure = "The year and week rule is from APC. The total length can be different."
+label_tip = "UPAP0077 on your quotation is not a serial number. It is probably the shop's own code."
+
+
+# New or used? These limits are a judgement, not a rule of a maker.
+[new_or_used]
+warn_over_hours = 72                        # SSD and motherboard: 3 days
+fail_over_hours = 720                       # SSD only: 30 days
+warn_over_age_days = 365                    # CPU, motherboard, RAM and UPS: since the day they were made
+
+
+# The warranty of every part.
+[warranty_rules]
+warn_over_started_days = 90
+warn_over_late_days = 31                    # an end date can be a little later than the full time
+seller_months = 36                          # from the contract
+
+
+# The heat test. A shorter test does not warm up the water in the CPU cooler.
+[heat_test]
+full_minutes = 10
+sample_seconds = 5                          # time between two measurements

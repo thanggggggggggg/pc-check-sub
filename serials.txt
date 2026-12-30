@@ -1,0 +1,61 @@
+# SERIAL NUMBER LIST
+#
+# Filled in from the seller's handover list of 2026-12-28 (hardware_list/).
+# These are the seller's numbers. The check compares them with the parts.
+# If you still have the boxes: compare each number with S/N on the box too.
+#
+# Do NOT copy P/N, Model, EAN or UPC: these are not serial numbers.
+# For pictures of each label, open serial-guide.html in a web browser.
+#
+# Keep this file in the same folder as verify_pc.py.
+# Lines that start with # are notes. The script ignores them.
+
+# --- From the contract and the handover list ---
+
+PSU MODEL = Cooler Master V Platinum 1600 V2
+RAM MODEL = TR564G56S446
+
+# --- Main parts ---
+
+GPU = 1794126044256
+SSD = S7YCNJ0L406841B
+# APC's own number is probably the part after the first S. Both are accepted.
+UPS = S9S2632A02182
+
+# --- Other parts: also needed. The PC is only OK when every part is checked ---
+
+MOTHERBOARD = SN264700000123
+RAM 1 = 263200538
+RAM 2 = 263200539
+PSU = MPZG002AFAPBEU1262700003
+COOLER = CL-W445-PL14BL-AYKCA00106
+CASE = CA1X600F1WN00BA000249
+CPU = 9AMV510R50005
+
+# --- Date of the CPU ---
+#
+# 4 digits before the letters on the metal top: year and week, for example 2541.
+# The cooler hides it. Ask the seller for a photo from the build. No photo? Leave it empty.
+CPU DATE =
+
+# --- Warranty: also needed ---
+#
+# Open the official pages yourself: the links are in serial-guide.html.
+# You can also leave this empty and answer during the check.
+#
+# Write the END date like this:  SSD WARRANTY = 2031-12-28
+# No date? Write one of these:   VALID     EXPIRED     NOT FOUND
+
+# The maker's page shows these, when you type the serial number:
+GPU WARRANTY =
+SSD WARRANTY =
+UPS WARRANTY =
+CPU WARRANTY =
+MOTHERBOARD WARRANTY = 2028-01-15
+
+# No page shows these. The handover list gives 36 months from 2026-12-28.
+# This is only true when the seller has signed that list. Keep the paper.
+RAM WARRANTY = 2029-12-28
+PSU WARRANTY = 2029-12-28
+COOLER WARRANTY = 2029-12-28
+CASE WARRANTY = 2029-12-28

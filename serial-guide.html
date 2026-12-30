@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial number guide</title>
+<style>
+:root {
+  --bag: #cfd8dd; --ink: #14212a; --soft: #465761; --paper: #fff; --line: #9fb0b9;
+  --marker: #ffe03d; --good: #0b6b3a; --bad: #b3261e; --warn: #7a4b00; --action: #0f4c75;
+  --num: ui-monospace, "Ubuntu Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bag); color: var(--ink); line-height: 1.5;
+  font: 1.0625rem/1.5 Ubuntu, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 62rem; margin: 0 auto; padding: 2rem 1rem 8rem; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 .5rem; max-width: 26ch; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 .25rem; }
+h3 { font-size: 1.25rem; margin: 0; }
+p { margin: 0 0 .75rem; max-width: 62ch; }
+.soft { color: var(--soft); }
+
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0 0; }
+.rule > div { background: var(--paper); border-radius: 6px; padding: 1rem 1.125rem; }
+.rule b { display: block; margin-bottom: .25rem; }
+.rule .use b { color: var(--good); } .rule .skip b { color: var(--bad); }
+mark { background: var(--marker); color: inherit; padding: 0 .25em; font-weight: 700; }
+
+.part { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 1.25rem 2rem;
+  padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.part:first-of-type { border-top: 0; }
+
+/* The drawn box label */
+.sticker { background: var(--paper); border-radius: 4px; padding: .75rem .875rem .875rem; align-self: start;
+  box-shadow: 0 1px 2px rgba(20,33,42,.35); font-size: .9375rem; }
+.sticker .brand { font-weight: 700; padding-bottom: .375rem; border-bottom: 2px solid var(--ink); }
+.row { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline;
+  padding: .3125rem .375rem; margin: .25rem -.375rem 0; }
+.row span { font-family: var(--num); overflow-wrap: anywhere; }
+.row em { font-style: normal; font-size: .8125rem; font-weight: 700; }
+.row.no span { text-decoration: line-through; text-decoration-color: var(--bad); color: var(--soft); }
+.row.no em { color: var(--bad); }
+.row.yes { background: var(--marker); }
+.row.yes span { font-weight: 700; }
+.bars { height: 1.75rem; margin-top: .5rem; width: 75%;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
+
+dl { margin: .625rem 0 1rem; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .375rem .75rem; }
+dt { color: var(--soft); } dd { margin: 0; }
+label { display: block; font-weight: 700; margin-bottom: .25rem; }
+input { width: 100%; max-width: 26rem; min-height: 48px; padding: .5rem .75rem; font: 1.125rem var(--num);
+  color: var(--ink); background: var(--paper); border: 2px solid var(--soft); border-radius: 4px; }
+select { min-height: 48px; padding: .5rem .75rem; font: inherit; color: var(--ink); background: var(--paper);
+  border: 2px solid var(--soft); border-radius: 4px; max-width: 100%; }
+input[type=date] { width: auto; }
+.warranty { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.warranty .fields { display: flex; flex-wrap: wrap; gap: .5rem; }
+a { color: var(--action); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+#order span { display: block; margin-top: .25rem; }
+.hint { min-height: 1.5em; margin: .375rem 0 0; font-weight: 700; }
+.hint.good { color: var(--good); } .hint.warn { color: var(--warn); } .hint.bad { color: var(--bad); }
+
+pre { background: var(--paper); border-radius: 4px; padding: 1rem; margin: .75rem 0; font: 1rem/1.6 var(--num);
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.bar { position: fixed; inset: auto 0 0; background: var(--ink); color: #fff; }
+.bar > div { max-width: 62rem; margin: 0 auto; padding: .75rem 1rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+button { min-height: 48px; padding: 0 1.25rem; font: inherit; font-weight: 700; border: 0; border-radius: 4px;
+  background: var(--marker); color: var(--ink); cursor: pointer; white-space: nowrap; }
+button:hover { background: #fff; }
+.bar :focus-visible { outline-color: #fff; }
+
+@media (max-width: 44rem) {
+  .rule, .part { grid-template-columns: minmax(0, 1fr); }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0; } dd { margin-bottom: .5rem; }
+}
+@media print {
+  body { background: #fff; } .bar { display: none; } main { padding: 0; }
+  .part { break-inside: avoid; padding: 1rem 0; } .sticker, .rule > div, pre { border: 1px solid #000; box-shadow: none; }
+  .row.yes, .bars { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Which number on the box is the serial number?</h1>
+  <p>A box label has many numbers. Only one is different for every single item. That is the serial number.</p>
+
+  <div class="rule">
+    <div class="use"><b>Use this one</b>Look for <mark>S/N</mark>, <mark>SN</mark> or <mark>Serial No.</mark></div>
+    <div class="skip"><b>Do not use these</b>P/N, Model, MPN, EAN, UPC. They are the same on every box of that product.</div>
+  </div>
+
+  <h2>Is the PC already built?</h2>
+  <p>Then some labels are hidden. Copy the numbers from the seller's handover list, and ask the seller for these photos from the build. They also help to see if a part is new.</p>
+  <ul>
+    <li>GPU: the sealed box, and the gold contacts</li>
+    <li>CPU: the box, and the metal top before the cooler went on</li>
+    <li>Motherboard: the box, and the empty CPU socket</li>
+    <li>RAM: the sticker of each stick</li>
+    <li>PSU, cooler and case: the box label and the sticker on the part</li>
+  </ul>
+
+  <h2>Not serial numbers, but also needed</h2>
+  <p class="soft">The first two are in the contract, the quotation or the handover list. The CPU date is on the CPU itself.</p>
+  <div id="order"></div>
+
+  <h2>Main parts</h2>
+  <p class="soft">Labels below are drawings, not photos. X means any letter or digit. Your label may have a different order.</p>
+  <div id="main"></div>
+
+  <h2>Other parts (also needed)</h2>
+  <p class="soft">The PC is only OK when every part is checked, and its warranty too. Copy these before the parts go into the PC, or use the handover list. If you cannot find a number, leave it empty: at the end you can accept that part unchecked.</p>
+  <div id="more"></div>
+
+  <h2>Your file</h2>
+  <p>The Save button makes <strong>serials.txt</strong> with these lines. Put it in the same folder as <strong>verify_pc.py</strong>, and replace the old one.</p>
+  <pre id="file"></pre>
+  <p class="soft">This page does not send your numbers anywhere. Only the warranty links need internet: there, you type the serial number on the maker's own website.</p>
+</main>
+
+<div class="bar"><div>
+  <span id="status" role="status"></span>
+  <button type="button" id="save">Save serials.txt</button>
+</div></div>
+
+<script>
+const PARTS = [
+  { key: "GPU", years: [3, 3],
+    warranty: "The page may not find the number. That does not prove a problem: choose Not found, and ask the seller to write down which company handles the warranty.",
+    link: ["NVIDIA warranty check", "https://enterprise-support.nvidia.com/s/rma-serial-check"], main: true, title: "GPU: RTX PRO 6000", brand: "NVIDIA RTX PRO 6000",
+    rows: [["P/N", "900-5G144-2200-000"], ["S/N", "179XXXXXXXXXX", 1], ["EAN", "XXXXXXXXXXXXX"]],
+    look: "13 digits, no letters.",
+    where: "On the box label. Also on a sticker on the back of the card.",
+    know: "Seen on labels of two RTX PRO 6000 owners. NVIDIA does not publish the format.",
+    tip: "The P/N is also useful: 900-5G144 is the Workstation card. 900-5G153 is Max-Q, the wrong card." },
+  { key: "SSD", years: [5, 5],
+    warranty: "Choose Memory and Storage. The page may ask for a login or the model number. Use the Samsung site of your country if you can.",
+    link: ["Samsung warranty checker", "https://www.samsung.com/us/support/warranty/"], main: true, title: "SSD: Samsung 9100 PRO", brand: "Samsung 9100 PRO 2TB",
+    rows: [["Model", "MZ-VAP2T0BW"], ["S/N", "SXXXXXXXXXXXXX", 1], ["EAN", "XXXXXXXXXXXXX"]],
+    look: "15 letters and digits, usually starting with S. The box may show only 14.",
+    where: "On the box label. Do not peel the sticker off the SSD: it helps with cooling.",
+    know: "From user reports, not from Samsung. The script accepts a box number with the last character missing." },
+  { key: "UPS", years: [2, 2],
+    warranty: "Not found? Leave out the S before the number. A new UPS can need 10 days to show up. APC calls the date its best estimate.",
+    link: ["APC warranty check", "https://www.se.com/us/en/work/support/product-support/ups-factory-warranty-information/"], main: true, title: "UPS: APC SRV3KI-E", brand: "APC Easy UPS On-Line",
+    rows: [["Model", "SRV3KI-E"], ["S/N", "9S2620XXXXXX", 1], ["EAN", "XXXXXXXXXXXXX"]],
+    look: "2 characters, then 4 digits for the year and week it was made. 2620 means week 20 of 2026. Some lists put one more S in front: S9S2620XXXXXX.",
+    where: "On the box, and on the top or back of the UPS.",
+    know: "The year and week rule is from APC. The total length can be different.",
+    tip: "UPAP0077 on your quotation is not a serial number. It is probably the shop's own code." },
+  { key: "MOTHERBOARD", years: [3, 3],
+    warranty: "Type the serial number. The time can be different in your country.",
+    link: ["GIGABYTE online warranty check", "https://www.gigabyte.com/us/Support/Consumer/Warranty/Check"], title: "Motherboard: GIGABYTE TRX50 AI TOP", brand: "GIGABYTE TRX50 AI TOP",
+    rows: [["Model", "TRX50 AI TOP"], ["S/N", "SN2620XXXXXXXX", 1], ["EAN", "XXXXXXXXXXXXX"]],
+    look: "Starts with SN, then 10 to 12 digits. The first 4 are the year and week.",
+    where: "On the box label. Also on a small white barcode label on the board.",
+    know: "SN is shown by GIGABYTE. The length is from older boards.",
+    tip: "If you see (01)0471...(21)SN2620..., copy only the part that starts with SN." },
+  { key: "RAM 1", covers: "RAM", years: [2, 3],
+    warranty: "One answer for both sticks. No page shows your own date: read it on the invoice, or ask the seller. Standard sticks have 3 years, overclocking (OC) sticks have 2.",
+    link: ["V-Color warranty rules", "https://v-color.com/pages/v-color-product-warranty"], title: "RAM, first stick: V-Color", brand: "V-Color DDR5-5600 RDIMM",
+    rows: [["P/N", "TR564G56S446"], ["S/N", "2632XXXXX", 1]],
+    look: "9 digits on the handover list. V-Color does not publish the format.",
+    where: "V-Color says: on a sticker on the back of the package.",
+    know: "Seen on one handover list. The stick may store the same number in another form: the script knows both.",
+    tip: "Only one S/N for both sticks? Write it here and leave RAM 2 empty. The script then asks you to accept the second stick unchecked." },
+  { key: "RAM 2", title: "RAM, second stick: V-Color", brand: "V-Color DDR5-5600 RDIMM",
+    rows: [["P/N", "TR564G56S446"], ["S/N", "2632XXXXX", 1]],
+    look: "Same style as the first stick, but a different number.",
+    where: "On the package of the second stick." },
+  { key: "PSU", years: [3, 12],
+    warranty: "No page shows your own date: read it on the invoice or handover list. Cooler Master gives V Platinum V2 12 years. The contract gives 36 months at the seller.",
+    link: ["Cooler Master warranty periods", "https://www.coolermaster.com/en-eu/warranty/"], title: "PSU: Cooler Master V Platinum 1600 V2", brand: "Cooler Master V Platinum 1600 V2",
+    rows: [["P/N", "MPZ-G002-AFAP"], ["S/N", "MPZG002AFAPXXXXXXXXXXXXX", 1]],
+    look: "Starts with the part number, then more letters and digits.",
+    where: "On the box, and on a sticker on the metal side of the PSU.",
+    tip: "Copy it before the PSU goes into the case. The sticker can be hidden after that." },
+  { key: "COOLER", years: [1, 3],
+    warranty: "No page shows your own date: read it on the invoice, or ask the seller. The time depends on your country.",
+    link: ["Thermaltake warranty rules", "https://my.thermaltake.com/csWarranty.aspx"], title: "CPU cooler: Thermaltake AW420", brand: "Thermaltake AW420",
+    rows: [["P/N", "CL-W445-PL14BL-A"], ["S/N", "CL-W445-PL14BL-AXXXXXXXXX", 1]],
+    look: "Starts with the part number, then more letters and digits.",
+    where: "On the box label." },
+  { key: "CASE", years: [3, 3],
+    warranty: "No page shows your own date: read it on the invoice, or ask the seller.",
+    link: ["Thermaltake warranty rules", "https://my.thermaltake.com/csWarranty.aspx"], title: "Case: Thermaltake CTE C750", brand: "Thermaltake CTE C750",
+    rows: [["P/N", "CA-1X6-00F1WN-00"], ["S/N", "CA1X600F1WN00XXXXXXXX", 1]],
+    look: "Starts with the part number, then more letters and digits.",
+    where: "On the box label." },
+  { key: "CPU", years: [3, 3],
+    warranty: "Type the serial from the box. Boxed (100-100000724WOF): AMD gives the warranty. If it shows no end date, choose Valid, no date shown. Tray or OEM (100-000000724): the seller gives the warranty, not AMD. Choose Not found.",
+    link: ["AMD serial number lookup", "https://www.amd.com/en/resources/support-articles/faqs/SNV-LUT.html"], title: "CPU: Threadripper PRO 9965WX", brand: "AMD Ryzen Threadripper PRO",
+    rows: [["P/N", "100-100000724WOF"], ["S/N", "XXXXXXXXXXXXX", 1]],
+    look: "13 letters and digits, for example 9XXXXXXXXXXXX.",
+    where: "On the box label, and on the metal top of the CPU.",
+    tip: "The cooler hides the number on the CPU. Take or ask for a photo before the cooler goes on." },
+];
+
+const ORDER = [
+  { key: "PSU MODEL", title: "Power supply (PSU): brand and model", hint: "On your handover list: Cooler Master V Platinum 1600 V2." },
+  { key: "RAM MODEL", title: "RAM: part number (P/N)", hint: "Usually starts with TR. The script compares it with the number stored in the sticks." },
+  { key: "CPU DATE", title: "CPU: date code", hint: "4 digits before the letters on the metal top: year and week, for example 2541. The cooler hides it, so use a photo. No photo? Leave it empty." },
+];
+
+const warrantyKey = p => (p.covers || p.key) + " WARRANTY";
+const usual = ([low, high]) => "usually " + (low === high ? "" : low + " to ") + high + " years";
+
+const PART_NUMBER = /^(900-?\w{5}|699-|VCN|NVD-|MZ-?V|SRV\d|TR\w?5\d\dG|CL-?W|CA-?1|MPZ-?|100-)/;
+// Some serial numbers start with the part number and then go on.
+function goesOn(key, v) {
+  const plain = x => x.replace(/-/g, ""), pn = PARTS.find(p => p.key === key).rows.find(r => r[0] === "P/N");
+  return !!pn && plain(v).startsWith(plain(pn[1])) && plain(v).length >= plain(pn[1]).length + 6;
+}
+
+function madeIn(yyww) {
+  const week = +yyww.slice(2);
+  return week >= 1 && week <= 53 ? "Made in week " + week + " of 20" + yyww.slice(0, 2) + "." : "";
+}
+
+// Returns [style, message]. It only gives advice: the script does the real check.
+function check(key, text) {
+  const v = text.toUpperCase().replace(/^\s*(S\/N\s*[:#]?|SN\s*[:#])/, "").replace(/\s/g, "");
+  if (!v) return ["", ""];
+  if (/^(NVD-)?900-?5G153/.test(v)) return ["bad", "Stop: this is the P/N of the Max-Q card, not the card you ordered."];
+  if (goesOn(key, v)) return ["good", "Looks right. It starts with the part number."];
+  if (PART_NUMBER.test(v)) return ["bad", "This is a part number, not the serial. Look for S/N."];
+  if (/^UPAP/.test(v)) return ["bad", "This is probably the shop's code. Look for S/N on the UPS box."];
+  if (/\(21\)/.test(v)) return ["warn", "Copy only the part after (21)."];
+  if (key === "GPU") return /^\d{13}$/.test(v)
+    ? ["good", "Looks right. Make sure it is next to S/N, not EAN."]
+    : ["warn", "Check again: expected 13 digits, this has " + v.length + " characters."];
+  if (key === "SSD") return /^S[0-9A-Z]{13,14}$/.test(v)
+    ? ["good", "Looks right."]
+    : ["warn", "Check again: expected 14 or 15 characters starting with S, this has " + v.length + "."];
+  if (/^\d{12,13}$/.test(v)) return ["warn", "This may be the shop barcode (EAN or UPC). Is it next to S/N?"];
+  if (key === "UPS") {
+    const m = /^S?[0-9A-Z]{2}(\d{4})[0-9A-Z]{4,}$/.exec(v), made = m && madeIn(m[1]);
+    return made ? ["good", "Looks right. " + made] : ["warn", "Check again: characters 3 to 6 should be the year and week."];
+  }
+  if (key === "MOTHERBOARD") {
+    const m = /^SN(\d{4})\d{6,8}$/.exec(v), made = m && madeIn(m[1]);
+    return made ? ["good", "Looks right. " + made] : ["warn", "Check again: it should start with SN, then 10 to 12 digits."];
+  }
+  return v.length < 6 ? ["warn", "This looks too short."] : ["good", "Added. Make sure it is next to S/N."];
+}
+
+function fileText(values) {
+  const line = key => key + " = " + (values[key] || "").trim();
+  return ["# SERIAL NUMBER LIST - made with serial-guide.html", ...ORDER.map(p => line(p.key)), ...PARTS.map(p => line(p.key)),
+    "# Warranty end dates", ...PARTS.filter(p => p.years).map(p => line(warrantyKey(p)))].join("\r\n") + "\r\n";
+}
+
+// Same rules as the script: more than 90 days since the start, or a date that is too late, means "ask the seller".
+function checkWarranty(value, [low, high], today) {
+  if (!value) return ["", ""];
+  if (value === "VALID") return ["good", "Valid."];
+  if (value === "EXPIRED") return ["bad", "A new part must have a full warranty. Do not accept it."];
+  if (value === "NOT FOUND") return ["warn", "This does not prove the part is fake. Ask the seller who handles the warranty, and get it in writing."];
+  const left = Math.round((Date.parse(value) - Date.parse(today)) / 864e5);
+  if (isNaN(left)) return ["", ""];
+  if (left < 0) return ["bad", "This warranty is already over. Do not accept it."];
+  if (left > Math.round(365.25 * high) + 31) return ["warn", "This is later than the usual full time. Read the date again."];
+  const days = Math.max(0, Math.round(365.25 * low) - left);
+  if (low !== high) return days > 90
+    ? ["warn", "This is shorter than usual. Sold before, or counted from the day it was made. Ask the seller."]
+    : ["good", "That fits a new part."];
+  return days > 90
+    ? ["warn", "It started about " + days + " days ago. Sold before, or counted from the day it was made. Ask the seller."]
+    : ["good", "It started about " + days + " days ago. That fits a new part."];
+}
+</script>
+<script>
+const values = {};
+try { Object.assign(values, JSON.parse(sessionStorage.getItem("serials") || "{}")); } catch (e) { /* storage is off */ }
+
+for (const p of ORDER) {
+  const id = "in-" + p.key.replace(" ", "-").toLowerCase(), el = document.createElement("p");
+  el.innerHTML = `<label for="${id}">${p.title}</label><input id="${id}" autocomplete="off" spellcheck="false" aria-describedby="${id}-hint">
+    <span class="soft" id="${id}-hint">${p.hint}</span>`;
+  document.getElementById("order").append(el);
+  const input = el.querySelector("input");
+  input.value = values[p.key] || "";
+  input.addEventListener("input", () => { values[p.key] = input.value; refresh(); });
+}
+
+for (const p of PARTS) {
+  const id = "in-" + p.key.replace(" ", "-").toLowerCase();
+  const facts = [["Looks like", p.look], ["Where", p.where], ["How sure", p.know], ["Good to know", p.tip]]
+    .filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("");
+  const rows = p.rows.map(([name, text, yes]) =>
+    `<div class="row ${yes ? "yes" : "no"}"><b>${name}</b><span>${text}</span><em>${yes ? "Use this" : "No"}</em></div>`).join("");
+  const el = document.createElement("section");
+  el.className = "part";
+  el.innerHTML = `<div class="sticker"><div class="brand">${p.brand}</div>${rows}<div class="bars"></div></div>
+    <div><h3>${p.title}</h3><dl>${facts}</dl>
+    <label for="${id}">Write the S/N for ${p.key} here</label>
+    <input id="${id}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="${id}-hint">
+    <p class="hint" id="${id}-hint" aria-live="polite"></p>${p.years ? `
+    <div class="warranty"><label for="${id}-w">Warranty for ${p.covers || p.key} (${usual(p.years)})</label>
+    <p>${p.warranty}${p.link ? ` <a href="${p.link[1]}" target="_blank" rel="noopener noreferrer">${p.link[0]}</a>` : ""}</p>
+    <div class="fields"><select id="${id}-w">
+      <option value="">Not checked</option><option value="DATE">Valid until this date</option>
+      <option value="VALID">Valid, no date shown</option><option value="EXPIRED">Expired</option>
+      <option value="NOT FOUND">Not found</option></select>
+    <input type="date" id="${id}-d" aria-label="Warranty end date for ${p.covers || p.key}" hidden></div>
+    <p class="hint" id="${id}-whint" aria-live="polite"></p></div>` : ""}</div>`;
+  document.getElementById(p.main ? "main" : "more").append(el);
+  const input = el.querySelector("input"), hint = el.querySelector(".hint");
+  const update = () => {
+    values[p.key] = input.value;
+    const [style, message] = check(p.key, input.value);
+    hint.className = "hint " + style;
+    hint.textContent = message;
+    refresh();
+  };
+  input.value = values[p.key] || "";
+  input.addEventListener("input", update);
+  update();
+  if (p.years) setupWarranty(p, id);
+}
+
+function setupWarranty(p, id) {
+  const key = warrantyKey(p), saved = values[key] || "";
+  const [select, date, hint] = ["-w", "-d", "-whint"].map(x => document.getElementById(id + x));
+  select.value = /^\d/.test(saved) ? "DATE" : saved;
+  if (select.value === "DATE") date.value = saved;
+  const update = () => {
+    date.hidden = select.value !== "DATE";
+    values[key] = select.value === "DATE" ? date.value : select.value;
+    const now = new Date(), today = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const [style, message] = select.value === "DATE" && !date.value ? ["warn", "Choose the end date."]
+      : checkWarranty(values[key], p.years, today);
+    hint.className = "hint " + style;
+    hint.textContent = message;
+    refresh();
+  };
+  select.addEventListener("input", update);
+  date.addEventListener("input", update);
+  update();
+}
+
+function refresh() {
+  document.getElementById("file").textContent = fileText(values).replace(/\r/g, "");
+  const all = [...ORDER, ...PARTS], style = p => check(p.key, values[p.key] || "")[0];
+  const ready = all.filter(p => (values[p.key] || "").trim() && !(PARTS.includes(p) && style(p) === "bad")).length;
+  const warranties = PARTS.filter(p => p.years), answered = warranties.filter(p => values[warrantyKey(p)]).length;
+  const wrong = PARTS.filter(p => style(p) === "bad").map(p => p.key);
+  document.getElementById("status").textContent =
+    ready + " of " + all.length + " numbers, " + answered + " of " + warranties.length + " warranties" + (wrong.length ? ". Fix: " + wrong.join(", ") : "");
+  try { sessionStorage.setItem("serials", JSON.stringify(values)); } catch (e) { /* storage is off */ }
+}
+
+document.getElementById("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([fileText(values)], { type: "text/plain" }));
+  a.download = "serials.txt";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  document.getElementById("status").textContent = "Saved. Look for serials.txt in your Downloads folder";
+});
+</script>
+</body>
+</html>
